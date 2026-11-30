@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="referrer" content="strict-origin">
+  <title>Wonder Box — Coming Soon | Kay Joy Flowers</title>
+  <meta name="description" content="52 Play Dates with Wonder and Possibility. The Wonder Box is a personalised digital gifting experience by Kay Joy Flowers.">
+  <link rel="canonical" href="https://kayjoyflowers.online/wonder-box/">
+  <link rel="stylesheet" href="wonder-box.css">
+  <script type="module" src="wonder-box.js"></script>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div>
+      <p class="status">Coming Soon · US$99</p>
+      <h1>Wonder Box</h1>
+      <p class="subtitle">52 Play Dates with Wonder and Possibility</p>
+      <p class="lede">Give a year of wonder.</p>
+      <div class="actions">
+        <a class="action" id="details-link" href="#details">Discover Wonder Box</a>
+        <a class="action" id="museum-link" href="#museum" hidden>Explore Museum of You</a>
+        <a class="action" id="notify-link" href="#notify" hidden>Notify me at launch</a>
+      </div>
+    </div>
+    <img src="cover.png" width="1086" height="1448" alt="The jewel-toned Wonder Box tied with a rose ribbon, with a golden key and butterflies.">
+  </header>
+  <section class="details" id="details">
+    <h2>A personalised digital gifting experience</h2>
+    <p>The Wonder Box is an extraordinary collection of 52 beautifully illustrated real-life adventures designed to expand the imagination, awaken curiosity, rediscover wonder and open up new possibilities in everyday life. Unlike conventional adventure experiences that often require travel, spending money, special equipment or visiting new places, the Wonder Box invites Players to transform the familiar into the extraordinary using what they already have.</p>
+    <p>Each adventure is an invitation to imagine differently, play creatively and become the co-creator of an extraordinary life. Through their personal Book of Life, Players can preserve their discoveries, creations, stories and memories in a beautiful living keepsake.</p>
+    <p>The screen is only the doorway. Life is the playground.</p>
+  </section>
+  <section id="museum" hidden>
+    <h2>The Museum of You</h2>
+    <p>Complimentary adventure. No email or purchase required.</p>
+    <button id="key" type="button" aria-controls="adventure" aria-expanded="false">Turn the Golden Key</button>
+    <p id="museum-status" role="status"></p>
+    <div id="adventure" hidden>
+      <div id="museum-copy"></div>
+      <button id="played" type="button">I played</button>
+      <p id="played-status" role="status"></p>
+    </div>
+  </section>
+  <section id="notify" hidden>
+    <h2>Hear when Wonder Box opens</h2>
+    <form id="signup">
+      <label for="email">Email address</label>
+      <div class="email-row">
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        <button type="submit">Notify me</button>
+      </div>
+      <p>Optional. By selecting Notify me, you agree to receive one email when Wonder Box opens. You can unsubscribe at any time. <a href="/privacy.html#wonder-box">Privacy policy</a></p>
+      <p id="signup-status" role="status"></p>
+    </form>
+  </section>
+  <section id="unsubscribe" hidden>
+    <h2>Unsubscribe from the Wonder Box launch email</h2>
+    <button id="unsubscribe-button" type="button">Unsubscribe</button>
+    <p id="unsubscribe-status" role="status"></p>
+  </section>
+</main>
+<footer><a href="/">Kay Joy Flowers</a> · <a href="/privacy.html#wonder-box">Privacy</a> &middot; <a href="/contact.html">Contact</a></footer>
+</body>
+</html>
