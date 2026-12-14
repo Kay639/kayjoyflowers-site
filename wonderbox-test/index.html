@@ -513,6 +513,16 @@ const ZONES = ["Pacific/Auckland","Australia/Sydney","Australia/Melbourne","Aust
 const fillZones = (sel, pick) => { const mine = Intl.DateTimeFormat().resolvedOptions().timeZone; const list = [...new Set([pick || mine, ...ZONES])];
   sel.innerHTML = list.map(z => `<option value="${esc(z)}">${esc(z.replace(/_/g, " "))}</option>`).join(""); sel.value = pick || mine; };
 
+function safeTestCheckout(raw) {
+  if (typeof raw !== "string" || !/^https:\/\/buy\.stripe\.com\/test_[A-Za-z0-9]+\?[A-Za-z_]+=[A-Za-z0-9._~@%+-]+&[A-Za-z_]+=[A-Za-z0-9._~@%+-]+$/.test(raw)) return false;
+  if (/%(?![0-9a-f]{2})/i.test(raw)) return false;
+  const q = new URL(raw).searchParams;
+  const ref = q.get("client_reference_id") || "";
+  const email = q.get("prefilled_email") || "";
+  return q.size === 2 && /^[A-Za-z0-9_-]{1,200}$/.test(ref) &&
+    email.length <= 254 && /^[^@\s\x00-\x1f\x7f]+@[^@\s\x00-\x1f\x7f]+$/.test(email);
+}
+
 function startStudio() {
   if (studio === "sealed") return show("s-studio-done");
   if (studio === "cancelled") { $("sd-title").textContent = "Nothing was charged"; $("sd-text").textContent = "Your gift wasn't sealed. You can start again whenever you're ready."; return show("s-studio-done"); }
@@ -524,10 +534,10 @@ function startStudio() {
       deliveryLocal: $("f-local").value, deliveryTimeZone: $("f-tz").value, giverDisplayName: $("f-giver").value, dedication: $("f-ded").value,
       purchaserEmail: $("f-pemail").value, purchaserCountry: $("f-country").value, notifyOnOpen: $("f-notify").checked,
       confirmAges: $("f-ages").checked, acceptPolicies: $("f-pol").checked };
-    const res = await post("wb-test-checkout", body).catch(() => null);
+    const res = await post("wb-test-checkout-ea", body).catch(() => null);
     $("f-go").disabled = false;
-    if (res && res.data.checkoutUrl && /^https:\/\/checkout\.stripe\.com\//.test(res.data.checkoutUrl)) return location.assign(res.data.checkoutUrl);
-    $("f-err").textContent = res ? (res.data.errors || [res.data.error || "Something went wrong."]).join("\n") : "We couldn't reach checkout. Please try again.";
+    if (safeTestCheckout(res?.data?.checkoutUrl)) return location.assign(res.data.checkoutUrl);
+    $("f-err").textContent = res?.data ? (res.data.errors || [res.data.error || "Something went wrong."]).join("\n") : "We couldn't reach checkout. Please try again.";
   });
   show("s-studio");
 }
