@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Kay's Empires Publisher · TikTok posting</title>
+<link rel="stylesheet" href="/fonts/fonts.css?v=1">
+<link rel="stylesheet" href="/styles.css?v=12">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<style>
+  .studio{max-width:720px;margin:0 auto;padding:32px 20px 64px}
+  .card{background:#fff;border:1px solid #e7dfd2;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 2px 10px rgba(60,30,60,.06)}
+  .card h2{font-size:22px;margin:0 0 12px}
+  label{display:block;font-weight:600;margin:14px 0 6px}
+  input[type=text],input[type=password],input[type=url],textarea,select{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #cfc4b3;border-radius:10px;font:inherit;background:#fffdf9}
+  textarea{min-height:110px}
+  .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .creator{display:flex;gap:14px;align-items:center}
+  .creator img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #d6b56a}
+  .muted{color:#6d6170;font-size:14px;line-height:1.5}
+  .check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-weight:400}
+  .check input{margin-top:4px;width:18px;height:18px}
+  .check.disabled{opacity:.5}
+  .btn{display:inline-block;background:#5b2a5e;color:#fff;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .btn.ghost{background:#fff;color:#5b2a5e;border:1px solid #5b2a5e}
+  video{width:100%;max-height:480px;border-radius:12px;background:#000;margin-top:10px}
+  .notice{background:#fbf5e6;border:1px solid #e9d7a8;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;margin-top:12px}
+  .status{margin-top:14px;font-weight:600}
+  .status.err{color:#a3262a}
+  .status.ok{color:#2c6b3f}
+  .hidden{display:none}
+  .sub{margin-left:28px}
+</style>
+</head>
+<body>
+<main id="main" class="studio">
+  <p class="eyebrow">Kay's Empires Publisher</p>
+  <h1>Post to TikTok</h1>
+  <p class="muted">A private page for Kay Joy Flowers to publish her own approved videos to her own TikTok accounts. Nothing is posted until you press <strong>Post to TikTok</strong>.</p>
+
+  <section class="card" id="step-key">
+    <h2>1. Sign in to the studio</h2>
+    <label for="passcode">Studio passcode</label>
+    <input type="password" id="passcode" autocomplete="current-password">
+    <label for="account">TikTok account</label>
+    <select id="account">
+      <option value="kayjflowers">@kayjflowers</option>
+      <option value="kayflowers92">@kayflowers92</option>
+    </select>
+    <p class="muted">Not connected yet? <a id="connect" href="https://kay-content-studio.app.n8n.cloud/webhook/kay-connect-tiktok">Connect a TikTok account with Login Kit</a> (opens TikTok's own sign-in and permission screen).</p>
+    <div class="row" style="margin-top:14px"><button class="btn" id="load">Load my TikTok account</button></div>
+    <div class="status" id="keyStatus"></div>
+  </section>
+
+  <section class="card hidden" id="step-post">
+    <h2>2. Your TikTok account</h2>
+    <div class="creator"><img id="avatar" alt=""><div><strong id="nickname"></strong><div class="muted" id="username"></div></div></div>
+    <p class="muted" id="duration"></p>
+
+    <h2 style="margin-top:26px">3. Your video</h2>
+    <label for="mediaUrl">Approved video (MP4 link)</label>
+    <input type="url" id="mediaUrl" placeholder="https://…/video.mp4">
+    <video id="preview" controls playsinline class="hidden"></video>
+
+    <label for="caption">Title / caption</label>
+    <textarea id="caption" maxlength="2200" placeholder="Write the caption that will appear on TikTok"></textarea>
+
+    <label for="privacy">Who can view this video</label>
+    <select id="privacy"><option value="">Choose who can view…</option></select>
+
+    <label>Allow viewers to</label>
+    <label class="check" id="cComment"><input type="checkbox" id="allowComment"> Comment</label>
+    <label class="check" id="cDuet"><input type="checkbox" id="allowDuet"> Duet</label>
+    <label class="check" id="cStitch"><input type="checkbox" id="allowStitch"> Stitch</label>
+
+    <label class="check"><input type="checkbox" id="aigc"> This video is AI-generated (TikTok will show an AI-generated label)</label>
+
+    <label class="check"><input type="checkbox" id="disclose"> Disclose video content (this video promotes a brand, product or service)</label>
+    <div class="sub hidden" id="discloseOpts">
+      <label class="check"><input type="checkbox" id="brandOrganic"> Your brand: you are promoting yourself or your own business. Your video will be labelled <em>Promotional content</em>.</label>
+      <label class="check"><input type="checkbox" id="brandContent"> Branded content: you are promoting another brand or a third party. Your video will be labelled <em>Paid partnership</em>.</label>
+      <p class="muted" id="discloseHint">Choose at least one option to continue.</p>
+    </div>
+
+    <p class="notice" id="consent">By posting, you agree to TikTok's <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>.</p>
+
+    <div class="row" style="margin-top:18px"><button class="btn" id="post" disabled>Post to TikTok</button></div>
+    <div class="status" id="postStatus"></div>
+  </section>
+
+  <p class="muted" style="margin-top:30px"><a href="/terms.html">Terms of Service</a> · <a href="/privacy.html">Privacy Policy</a></p>
+</main>
+<script>
+(function(){
+  var API = 'https://kay-content-studio.app.n8n.cloud/webhook/kay-tiktok-studio';
+  var $ = function(id){ return document.getElementById(id); };
+  var creator = null;
+  var labels = { PUBLIC_TO_EVERYONE: 'Everyone', MUTUAL_FOLLOW_FRIENDS: 'Friends (followers you follow back)', FOLLOWER_OF_CREATOR: 'Followers', SELF_ONLY: 'Only me' };
+
+  function setStatus(el, text, kind){ el.textContent = text; el.className = 'status' + (kind ? ' ' + kind : ''); }
+  function call(body){
+    body.passcode = $('passcode').value.trim();
+    body.account = $('account').value;
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function(r){ return r.json().catch(function(){ return { ok: false, error: 'Unexpected reply (' + r.status + ')' }; }); });
+  }
+
+  $('load').addEventListener('click', function(){
+    setStatus($('keyStatus'), 'Checking your TikTok account…');
+    call({ action: 'creator' }).then(function(res){
+      if (!res.ok) {
+        if (res.error === 'not_connected') { setStatus($('keyStatus'), 'This account is not connected yet. Use "Connect a TikTok account" above first.', 'err'); }
+        else { setStatus($('keyStatus'), res.error || 'Could not load the account.', 'err'); }
+        return;
+      }
+      creator = res.creator;
+      setStatus($('keyStatus'), 'Connected.', 'ok');
+      $('avatar').src = creator.creator_avatar_url || '';
+      $('nickname').textContent = creator.creator_nickname || '';
+      $('username').textContent = '@' + (creator.creator_username || '');
+      $('duration').textContent = 'Videos can be up to ' + Math.floor((creator.max_video_post_duration_sec || 0) / 60) + ' minutes long for this account.';
+      var sel = $('privacy');
+      sel.length = 1;
+      (creator.privacy_level_options || []).forEach(function(v){ var o = document.createElement('option'); o.value = v; o.textContent = labels[v] || v; sel.appendChild(o); });
+      [['comment_disabled','allowComment','cComment'],['duet_disabled','allowDuet','cDuet'],['stitch_disabled','allowStitch','cStitch']].forEach(function(x){
+        var off = !!creator[x[0]]; $(x[1]).checked = false; $(x[1]).disabled = off; $(x[2]).classList.toggle('disabled', off);
+        if (off) { $(x[2]).title = 'Turned off in your TikTok settings'; }
+      });
+      $('step-post').classList.remove('hidden');
+      validate();
+    }).catch(function(){ setStatus($('keyStatus'), 'Could not reach the studio. Please try again.', 'err'); });
+  });
+
+  $('mediaUrl').addEventListener('change', function(){
+    var u = $('mediaUrl').value.trim(), v = $('preview');
+    if (u) { v.src = u; v.classList.remove('hidden'); } else { v.classList.add('hidden'); }
+    validate();
+  });
+  $('preview').addEventListener('loadedmetadata', function(){
+    if (creator && this.duration > (creator.max_video_post_duration_sec || 1e9)) { setStatus($('postStatus'), 'This video is longer than this account allows.', 'err'); }
+    validate();
+  });
+
+  function updateDisclosure(){
+    var on = $('disclose').checked;
+    $('discloseOpts').classList.toggle('hidden', !on);
+    if (!on) { $('brandOrganic').checked = false; $('brandContent').checked = false; }
+    var branded = $('brandContent').checked;
+    var priv = $('privacy');
+    for (var i = 0; i < priv.options.length; i++) { if (priv.options[i].value === 'SELF_ONLY') { priv.options[i].disabled = branded; priv.options[i].textContent = branded ? 'Only me (not available for branded content)' : labels.SELF_ONLY; } }
+    if (branded && priv.value === 'SELF_ONLY') { priv.value = ''; }
+    var c = $('consent');
+    if (branded) { c.innerHTML = 'By posting, you agree to TikTok\'s <a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">Branded Content Policy</a> and <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>.'; }
+    else { c.innerHTML = 'By posting, you agree to TikTok\'s <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>.'; }
+    $('discloseHint').classList.toggle('hidden', !on || $('brandOrganic').checked || branded);
+  }
+  ['disclose','brandOrganic','brandContent'].forEach(function(id){ $(id).addEventListener('change', function(){ updateDisclosure(); validate(); }); });
+  ['caption','privacy'].forEach(function(id){ $(id).addEventListener('input', validate); $(id).addEventListener('change', validate); });
+
+  function validate(){
+    var ok = !!creator && !!$('mediaUrl').value.trim() && !!$('privacy').value;
+    if ($('disclose').checked && !$('brandOrganic').checked && !$('brandContent').checked) { ok = false; }
+    $('post').disabled = !ok;
+    return ok;
+  }
+
+  $('post').addEventListener('click', function(){
+    if (!validate()) return;
+    $('post').disabled = true;
+    setStatus($('postStatus'), 'Sending your video to TikTok. This can take a minute or two…');
+    call({ action: 'post', media_url: $('mediaUrl').value.trim(), caption: $('caption').value, privacy: $('privacy').value,
+      allow_comment: $('allowComment').checked, allow_duet: $('allowDuet').checked, allow_stitch: $('allowStitch').checked,
+      ai_generated: $('aigc').checked, brand_organic: $('brandOrganic').checked, brand_content: $('brandContent').checked })
+    .then(function(res){
+      if (res.ok) { setStatus($('postStatus'), 'Done. TikTok has your video. It may take a few minutes to process and appear on your profile.', 'ok'); }
+      else { setStatus($('postStatus'), 'TikTok did not accept the post: ' + (res.error || 'unknown error'), 'err'); $('post').disabled = false; }
+    }).catch(function(){ setStatus($('postStatus'), 'The studio did not answer in time. Check your TikTok profile before trying again, so the video is not posted twice.', 'err'); });
+  });
+})();
+</script>
+</body>
+</html>
