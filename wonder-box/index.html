@@ -3,35 +3,132 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Remove noindex only when the paid release has been cleared. -->
   <meta name="robots" content="noindex,follow">
   <meta name="referrer" content="strict-origin">
-  <title>Wonder Box — Coming Soon | Kay Joy Flowers</title>
-  <meta name="description" content="52 Play Dates with Wonder and Possibility. The Wonder Box is a personalised digital gifting experience by Kay Joy Flowers.">
+  <title>Wonder Box | A Year of Wonder | Meaningful Digital Christmas Gift</title>
+  <meta name="description" content="A thoughtful last-minute Christmas gift for the person who has everything: 52 illustrated real-life adventures, 260 Sparks of Possibility and a personal Book of Life. US$79 once. No parcel to post.">
   <link rel="canonical" href="https://kayjoyflowers.online/wonder-box/">
+  <meta property="og:title" content="Wonder Box — A last-minute gift. A whole year of wonder.">
+  <meta property="og:description" content="Give 52 adventures in imagination, 260 Sparks of Possibility and a personal Book of Life.">
+  <meta property="og:image" content="https://kayjoyflowers.online/wonder-box/cover.png">
+  <meta property="og:type" content="website">
   <link rel="stylesheet" href="wonder-box.css">
+  <style>
+    :root{background:#092526;color:#fff5e3;--gold:#eac78a;--muted:#d5d5bd;--deep:#081d20;}
+    body{background:radial-gradient(ellipse at 87% 8%,#395448 0%,transparent 32%),radial-gradient(ellipse at 6% 42%,#233b38 0%,transparent 42%),var(--deep);}
+    main,footer{max-width:74rem;padding:clamp(1.1rem,3.8vw,3rem)}
+    .hero{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(1.5rem,5vw,5.5rem);padding:clamp(1.5rem,6vw,5rem) 0 3rem;border-bottom:1px solid #b9945a66}
+    .hero img{max-width:31rem;justify-self:center;border-radius:1.5rem;box-shadow:0 22px 70px #0007;border:1px solid #b9945a77;}
+    .eyebrow{font-size:.75rem;letter-spacing:.17em;text-transform:uppercase;color:var(--gold);font-weight:700}
+    .hero h1{font-size:clamp(3rem,7.5vw,6.2rem);font-weight:400;letter-spacing:-.045em;line-height:.99;margin:.25em 0}
+    .hero .subtitle{font-size:clamp(1.35rem,3.4vw,2rem);color:var(--gold);font-weight:400}
+    .lede{font-size:1.18rem;max-width:34rem}
+    .price{display:flex;align-items:baseline;gap:.65rem;flex-wrap:wrap;margin:1.4rem 0 .9rem}
+    .price strong{font:2.25rem Georgia,serif;color:var(--gold)}
+    .price span,.muted{color:var(--muted);font-size:.94rem}
+    .actions{align-items:center;margin:1rem 0}
+    .action,button{padding:.85rem 1.35rem;border-radius:.55rem}
+    .action.primary{background:linear-gradient(125deg,#f9e1a7,#dbad64);color:#122b29;box-shadow:0 6px 20px #0004}
+    .action.secondary{background:transparent;color:var(--gold);border-color:#ba995e}
+    section{max-width:none;margin:0;padding:clamp(2rem,5vw,4.5rem) 0;border-bottom:1px solid #b9945a44}
+    section:has(> form),#unsubscribe,#museum{max-width:44rem}
+    h2{font-weight:400;margin:0 0 1rem;font-size:clamp(2rem,4.3vw,3.3rem);letter-spacing:-.025em}
+    h3{font-size:1.55rem;font-weight:400;color:var(--gold);margin:.15em 0 .4em}
+    .intro{max-width:47rem;margin-inline:auto;text-align:center}
+    .intro p{font-size:1.1rem}
+    .collection{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2rem}
+    .collection article{border:1px solid #b9945a66;padding:1.6rem;border-radius:.85rem;background:linear-gradient(160deg,#304f4666,#091e20)}
+    .number{font:3.7rem Georgia,serif;line-height:1;color:var(--gold);margin:0 0 .7rem}
+    .collection article p:last-child{margin-bottom:0}
+    .play{background:radial-gradient(ellipse at center,#6249564d,transparent 72%),#172b2c;border:1px solid #b9945a66;border-radius:1rem;padding:clamp(1.5rem,4vw,3.5rem);margin:clamp(2rem,5vw,4rem) 0;text-align:center}
+    .play p{max-width:47rem;margin:.8rem auto;font-size:1.1rem}
+    .play .prompt{font:clamp(1.5rem,3vw,2rem)/1.5 Georgia,serif;color:var(--gold)}
+    .gift-fit{display:grid;grid-template-columns:1fr .9fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+    .gift-fit ul{padding-left:1.2rem;line-height:1.8;margin-top:.2rem}
+    .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;list-style:none;padding:0}
+    .how li{border-top:1px solid #b9945a88;padding:1.1rem .4rem 0}
+    .how strong{display:block;font:1.5rem Georgia,serif;color:var(--gold);margin-bottom:.45rem}
+    .faq{max-width:48rem;margin-inline:auto}
+    details{border-bottom:1px solid #b9945a55;padding:1rem 0}
+    summary{cursor:pointer;font-weight:650;color:#fff3d8}
+    details p{color:var(--muted)}
+    .final{text-align:center;border-bottom:0}
+    .final .actions{justify-content:center}
+    footer{font-size:.9rem;text-align:center;color:var(--muted)}
+    @media(max-width:44rem){.hero{grid-template-columns:minmax(0,1fr);gap:1.8rem;padding-top:1.3rem}.hero img{max-width:21rem}.collection,.gift-fit,.how{grid-template-columns:minmax(0,1fr)}.collection article{padding:1.25rem}.hero h1{font-size:clamp(2.8rem,12vw,4.5rem)}.actions .action{justify-content:center;min-height:48px}.hero .actions .action.primary{width:100%}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+  </style>
   <script type="module" src="wonder-box.js"></script>
 </head>
 <body>
 <main>
   <header class="hero">
     <div>
-      <p class="status">Coming Soon · US$79</p>
-      <h1>Wonder Box</h1>
+      <p class="eyebrow">Wonder Box · Christmas gifting</p>
+      <h1>A last-minute gift.<br>A whole year of wonder.</h1>
       <p class="subtitle">52 Play Dates with Wonder and Possibility</p>
-      <p class="lede">Give a year of wonder.</p>
+      <p class="lede">For the person who has everything, give them something they haven't imagined yet.</p>
+      <p>A beautifully illustrated digital collection of real-life adventures that turns ordinary moments into extraordinary discoveries. No parcel to post. No extra things to find room for.</p>
+      <div class="price"><strong>US$79</strong><span>One-time purchase · Digital gift</span></div>
+      <p class="status" id="purchase-status">Coming Soon</p>
       <div class="actions">
-        <a class="action" id="details-link" href="#details">Discover Wonder Box</a>
-        <a class="action" id="museum-link" href="#museum" hidden>Explore Museum of You</a>
-        <a class="action" id="notify-link" href="#notify" hidden>Notify me at launch</a>
+        <a class="action primary" data-purchase hidden>Give Wonder Box — US$79</a>
+        <a class="action secondary" id="details-link" href="#details">Discover Wonder Box</a>
+        <a class="action secondary" id="museum-link" href="#museum" hidden>Explore Museum of You</a>
+        <a class="action primary" id="notify-link" href="#notify" hidden>Tell me when it opens</a>
       </div>
     </div>
-    <img src="cover.png" width="1086" height="1448" alt="The jewel-toned Wonder Box tied with a rose ribbon, with a golden key and butterflies.">
+    <img src="cover.png" width="1086" height="1448" alt="The jewel-toned Wonder Box tied with a rose ribbon, with a golden key and butterflies." fetchpriority="high">
   </header>
   <section class="details" id="details">
-    <h2>A personalised digital gifting experience</h2>
-    <p>The Wonder Box is an extraordinary collection of 52 beautifully illustrated real-life adventures designed to expand the imagination, awaken curiosity, rediscover wonder and open up new possibilities in everyday life. Unlike conventional adventure experiences that often require travel, spending money, special equipment or visiting new places, the Wonder Box invites Players to transform the familiar into the extraordinary using what they already have.</p>
-    <p>Each adventure is an invitation to imagine differently, play creatively and become the co-creator of an extraordinary life. Through their personal Book of Life, Players can preserve their discoveries, creations, stories and memories in a beautiful living keepsake.</p>
-    <p>The screen is only the doorway. Life is the playground.</p>
+    <div class="intro">
+      <p class="eyebrow">Not another thing. An invitation.</p>
+      <h2>What happens when imagination is given permission to play?</h2>
+      <p>One idea sparks another. An ordinary moment takes an extraordinary turn. Something that didn't exist five minutes ago suddenly becomes a possibility.</p>
+      <p>The Wonder Box invites you to discover the extraordinary in the world you already inhabit. The screen is only the doorway. <strong>Life is the playground.</strong></p>
+    </div>
+    <div class="collection">
+      <article><p class="number">52</p><h3>Play Dates</h3><p>Beautifully illustrated adventures to awaken curiosity, invite a little mischief and rediscover wonder in the familiar.</p></article>
+      <article><p class="number">260</p><h3>Sparks of Possibility</h3><p>Five optional Sparks within every adventure, inviting the imagination to go somewhere wonderfully unexpected.</p></article>
+      <article><p class="number">1</p><h3>Book of Life</h3><p>A personal digital keepsake for discoveries, creations, photographs, stories and memories made along the way.</p></article>
+    </div>
+  </section>
+  <section class="play" aria-labelledby="play-title">
+    <p class="eyebrow">A little invitation to play</p>
+    <h2 id="play-title">The Museum of You</h2>
+    <p>Imagine a museum has opened in your honour. Look around you. Choose just one ordinary object that deserves a place in your exhibition.</p>
+    <p class="prompt">What would its museum label reveal that a stranger could never discover simply by looking at it?</p>
+    <p>Give it a magnificent title. Tell its story, or keep it as your own little secret. And just like that, something ordinary has become extraordinary.</p>
+    <p><strong>Imagine giving someone an entire year of wonder.</strong></p>
+  </section>
+  <section class="gift-fit">
+    <div><h2>For the person who doesn't need another thing.</h2><p>For the curious, the creative, the quietly adventurous. For someone who loves experiences, who lives far away, or who deserves a little delight in the everyday.</p><p>Wonder Box is a gift they can make entirely their own.</p></div>
+    <ul><li>No travel, costly outings or special equipment required.</li><li>Use what you already have, wherever you are.</li><li>Play whenever curiosity calls; this is not a course or a checklist.</li><li>Digitally delivered — no physical parcel or courier.</li></ul>
+  </section>
+  <section>
+    <p class="eyebrow">The gifting experience</p>
+    <h2>Give them a doorway into possibility.</h2>
+    <ol class="how"><li><strong>Make it personal.</strong>Choose Wonder Box for someone special, with a dedication of your own.</li><li><strong>Give the Golden Key.</strong>The digital gift is their invitation to discover what's waiting on the other side.</li><li><strong>Let wonder unfold.</strong>They explore 52 adventures and 260 Sparks at their own pace, collecting their discoveries in their Book of Life.</li></ol>
+    <div class="actions"><a class="action primary" data-purchase hidden>Give Wonder Box — US$79</a></div>
+  </section>
+  <section class="faq">
+    <h2>A few things worth knowing</h2>
+    <details><summary>Is this a physical box?</summary><p>No. Wonder Box is a digital experience. There is no box to ship and no postage to pay.</p></details>
+    <details><summary>Do the adventures require spending money or travelling?</summary><p>No. They invite you to use the surroundings, objects and possibilities you already have.</p></details>
+    <details><summary>Do I need to complete one adventure every week?</summary><p>No. Play at your own pace. This is an invitation to curiosity, not a commitment to a timetable.</p></details>
+    <details><summary>Is the US$79 price a subscription?</summary><p>No. US$79 is the one-time price for the original personal and gifting edition.</p></details>
+    <details><summary>What's a Book of Life?</summary><p>Your personal digital collection of the discoveries, creations and memories you choose to keep as you play.</p></details>
+  </section>
+  <section class="final">
+    <p class="eyebrow">From my imagination to yours</p>
+    <h2>Give a year of wonder.</h2>
+    <p>The Wonder Box provides the spark. You bring the magic.</p>
+    <div class="actions">
+      <a class="action primary" data-purchase hidden>Give Wonder Box — US$79</a>
+      <a class="action secondary" data-prelaunch href="#purchase-status">Discover the gift</a>
+    </div>
+    <p class="muted">Created by Kay Joy Flowers · US$79 once</p>
   </section>
   <section id="museum" hidden>
     <h2>The Museum of You</h2>
@@ -61,7 +158,26 @@
     <button id="unsubscribe-button" type="button">Unsubscribe</button>
     <p id="unsubscribe-status" role="status"></p>
   </section>
+
 </main>
-<footer><a href="/">Kay Joy Flowers</a> · <a href="/privacy.html#wonder-box">Privacy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/contact.html">Contact</a></footer>
+<footer><a href="/">Kay Joy Flowers</a> · <a href="/privacy.html#wonder-box">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/contact.html">Contact</a></footer>
+<script type="module">
+  // Release integration: the commerce owner must set BOTH fields only after the
+  // live purchase, gift fulfilment and Book of Life checks pass. No test URL or
+  // speculative checkout route is embedded here. Existing signup/analytics are untouched.
+  import { config } from "./config.js";
+  const unsubscribe = /^[a-f0-9]{64}$/.test(new URLSearchParams(location.hash.slice(1)).get("unsubscribe") || "");
+  let url;
+  try { url = new URL(config.checkoutUrl, location.origin); } catch {}
+  if (!unsubscribe && config.paidLaunch === true && typeof config.checkoutUrl === "string" &&
+      config.checkoutUrl.trim() && url?.protocol === "https:" && !url.username && !url.password) {
+    document.querySelectorAll("[data-purchase]").forEach(link => { link.href=url.href; link.hidden=false; });
+    document.querySelectorAll("[data-prelaunch]").forEach(link => { link.hidden=true; });
+    document.getElementById("purchase-status").hidden=true;
+    document.getElementById("notify-link").hidden=true;
+    document.getElementById("notify").hidden=true;
+    document.getElementById("details-link").hidden=false;
+  }
+</script>
 </body>
 </html>
