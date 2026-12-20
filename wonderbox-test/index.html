@@ -124,6 +124,19 @@ label{display:block;text-align:left;font-size:14px;color:var(--soft);margin:14px
 .kv dt{color:var(--soft)}.kv dd{margin:0}
 .err{color:#FFC9B8;font-size:14px;text-align:left;margin-top:10px;white-space:pre-line}
 .ok{color:var(--mint);font-size:14px;text-align:left;margin-top:10px}
+/* ---------- Sparks (private build: five butterflies per opened card) ---------- */
+.sparks{margin:0 0 18px;text-align:left}
+.sparks h3{font-family:var(--serif);font-size:18px;color:var(--gold2);margin:0 0 4px}
+.sparks .hint{font-size:13px;color:var(--soft);margin:0 0 10px}
+.sparks ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.spark-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:10px 14px;border:0;border-radius:16px;cursor:pointer;text-align:left;font:600 15px var(--sans);color:var(--gold2);background:rgba(243,213,140,.08);box-shadow:inset 0 0 0 1px rgba(217,170,85,.45);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.spark-btn svg{flex:none;width:34px;height:26px;color:var(--gold2);transition:transform .35s ease}
+.spark-btn:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.spark-btn:hover:not([aria-expanded="true"]) svg{transform:rotate(-8deg) scale(1.08)}
+.spark-btn[aria-expanded="true"]{cursor:default;color:var(--mint);background:rgba(157,217,200,.1);box-shadow:inset 0 0 0 1px rgba(157,217,200,.45)}
+.spark-btn[aria-expanded="true"] svg{color:var(--mint)}
+.spark-text{margin:8px 4px 2px;font-size:16px;line-height:1.6;color:var(--ivory)}
+.spark-text[hidden]{display:none}
 @media (max-width:420px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -309,6 +322,11 @@ label{display:block;text-align:left;font-size:14px;color:var(--soft);margin:14px
       <p class="line" id="d-line"></p>
       <div class="invitation" id="d-inv"></div>
       <div class="keepsake" id="d-keep"><b>For your Book of Life</b><span id="d-keep-text"></span></div>
+      <section class="sparks" id="d-sparks" aria-labelledby="d-sparks-h" hidden>
+        <h3 id="d-sparks-h">Sparks</h3>
+        <p class="hint">Five little butterflies. Open one at a time, whenever you like.</p>
+        <ol id="d-sparks-list"></ol>
+      </section>
       <div class="wild" id="d-wild" hidden></div>
       <div class="row">
         <button class="btn ghost" id="d-twist" type="button">Plot Twist</button>
@@ -446,9 +464,35 @@ function openCard(i, entry) {
   $("d-wild").hidden = true; $("d-note").textContent = "";
   $("d-writer").hidden = !editing; $("d-text").value = editing ? editing.body : "";
   $("d-write").hidden = !!editing;
+  renderSparks(current);
   $("detail").showModal();
   $("detail").querySelector(".sheet").scrollTop = 0;
   updateMore();
+}
+// Sparks: only an opened, approved adventure carries `sparks` (served by the door). Rebuilt from scratch on every
+// open, so nothing revealed on one card can appear on another. Text is set with textContent, exactly as served.
+function renderSparks(card) {
+  const wrap = $("d-sparks"), list = $("d-sparks-list");
+  list.textContent = "";
+  const raw = card && Array.isArray(card.sparks) ? card.sparks : [];
+  const sparks = raw.filter(x => x && typeof x.text === "string" && x.text !== "").slice().sort((a, b) => (a.sort || 0) - (b.sort || 0)).slice(0, 5);
+  wrap.hidden = !sparks.length;
+  sparks.forEach((sp, n) => {
+    const li = document.createElement("li"), btn = document.createElement("button"), out = document.createElement("p");
+    btn.type = "button"; btn.className = "spark-btn"; btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", "spark-" + n);
+    btn.innerHTML = '<svg viewBox="0 0 64 48" aria-hidden="true"><use href="#butterfly"/></svg><span></span>';
+    const label = btn.querySelector("span"); label.textContent = `Spark ${n + 1} of ${sparks.length}: tap to open`;
+    out.id = "spark-" + n; out.className = "spark-text"; out.hidden = true; out.setAttribute("role", "region");
+    out.setAttribute("aria-label", `Spark ${n + 1}`); out.textContent = sp.text;
+    btn.addEventListener("click", () => {
+      if (btn.getAttribute("aria-expanded") === "true") return;
+      btn.setAttribute("aria-expanded", "true"); out.hidden = false;
+      label.textContent = `Spark ${n + 1}${sp.type ? " · " + sp.type : ""}`;
+      updateMore();
+    });
+    li.append(btn, out); list.append(li);
+  });
 }
 // The card scrolls inside its frame: show a gentle cue until the Player reaches the keepsake, so no one
 // mistakes the opening paragraphs for the whole adventure.
