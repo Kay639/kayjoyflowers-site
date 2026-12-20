@@ -380,6 +380,7 @@ async function startDoor() {
   let res; try { res = await door("peek"); } catch (e) { return show("s-offline"); }
   const d = res.data;
   if (d.state === "invalid") { if (!hk) { try { localStorage.removeItem("wb-key"); } catch (e) {} return show("s-private"); } return show("s-invalid"); }
+  if (d.state === "claimed") return show("s-claimed"); // another browser owns this key: say so now, before it is invited to turn it
   if (d.state === "opened") {
     const e = await door("enter").catch(() => null);
     if (e && e.data.state === "opened") { box = e.data; return openBox(false); }
