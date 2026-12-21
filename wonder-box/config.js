@@ -4,4 +4,6 @@ export const config = {
   notifications: true,
   museum: false,
   tracking: true,
+  paidLaunch: true,
+  checkoutUrl: "https://kayjoyflowers.online/wonder-box/gift/#studio",
 };
