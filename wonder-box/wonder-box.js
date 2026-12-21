@@ -2,11 +2,14 @@ import { config } from "./config.js";
 
 const byId = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
-const sources = ["facebook", "instagram", "tiktok", "youtube"];
+const sources = ["facebook", "instagram", "tiktok", "youtube", "threads"];
 const rawSource = params.get("utm_source");
 const rawContent = params.get("utm_content");
-const tagged = sources.includes(rawSource) && params.get("utm_medium") === "organic"
-  && params.get("utm_campaign") === "wb_xmas26" && /^wb_r(0[1-9]|1[0-5])$/.test(rawContent ?? "");
+const campaignOk = (params.get("utm_medium") === "organic" && params.get("utm_campaign") === "wb_xmas26"
+    && /^wb_r(0[1-9]|1[0-5])$/.test(rawContent ?? ""))
+  || (params.get("utm_medium") === "organic_social" && params.get("utm_campaign") === "wb_christmas_2026"
+    && /^(reel0[1-3]|story0[1-3]|carousel01)$/.test(rawContent ?? ""));
+const tagged = sources.includes(rawSource) && campaignOk;
 const placement = tagged ? { source: rawSource, content: rawContent } : {};
 const visit = crypto.randomUUID();
 
