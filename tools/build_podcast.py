@@ -8,7 +8,7 @@ content/podcast/<slug>_transcript.txt, add an entry to EPISODES, then run:
 Writes podcast/index.html, podcast/<slug>/index.html (show notes + transcript) and podcast/feed.xml.
 Hosts are AI voices; every page and feed item says so.
 """
-import html, json, os, re, uuid
+import argparse, html, json, os, re, uuid
 from datetime import datetime, timezone
 from email.utils import format_datetime
 
@@ -46,7 +46,27 @@ EPISODES = [
         ],
         "try_this": "Finish the sentence “To be allowed to remain this person, I believe I have to…”, then ask whether you chose that condition.",
     },
+    {
+        "slug": "s01e002", "season": 1, "episode": 2, "explicit": True,
+        "title": "Why Receiving Can Feel More Dangerous Than Losing",
+        "published": '2027-01-02T12:56:21+13:00',
+        "duration": 509, "bytes": 8143024,
+        "summary": ("AI hosts Iris and Jonah discuss Kay Joy Flowers’ essay on receiving, "
+                    "gratitude and the old rules about money."),
+        "essay": "/blog/why-receiving-feels-dangerous/",
+        "essay_title": "Why Receiving Can Feel More Dangerous Than Losing",
+        "book": "/fearlessly-unfuckwithable.html", "book_title": "Fearlessly Unfuckwithable",
+        "notes_intro": ["“Someone offers to help. A payment arrives. A door opens.”"],
+        "try_this": "Next time something small is offered, finish the sentence, if I accept this, I am afraid that…, and see whether the answer is about now, or about an old rule.",
+        "artwork": "/podcast/podcast-cover.jpg",
+        "artwork_webp": "/podcast/podcast-cover-720.webp",
+        "artwork_alt": "The seven gateways of A Living Cosmology of Remembrance around the podcast title.",
+    },
 ]
+
+
+def newest_first():
+    return sorted(EPISODES, key=lambda ep: (ep["published"] is None, ep["published"] or ""), reverse=True)
 
 
 def esc(s): return html.escape(s, quote=True)
@@ -123,13 +143,12 @@ main section.after{{border-top:0;padding:44px 0 64px}}
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img src="/images/kjf-logo-96.png" width="44" height="44" alt="KJF monogram">Kay Joy Flowers</a>
   <nav class="main">
-    <a href="/">Home</a>
-    <a href="/fearlessly-unfuckwithable.html">Fearlessly Unfuckwithable</a>
-    <a href="/genius-insight.html">Energetic Scans</a>
-    <a href="/library.html">The Library</a>
+    <a href="/library.html">Books</a>
+    <a href="https://pause.kayjoyflowers.online/?utm_source=website&amp;utm_medium=nav&amp;utm_campaign=pl_site">Pause Library</a>
     <a href="/blog/">Journal</a>
     <a href="/podcast/" aria-current="page">Podcast</a>
     <a href="/about.html">About</a>
+    <a class="navcta" href="/#explore">Begin here</a>
   </nav>
 </div></header>
 """
@@ -138,7 +157,7 @@ main section.after{{border-top:0;padding:44px 0 64px}}
 FOOT = """
 <footer class="site"><div class="wrap">
   <div>&copy; Kay Joy Flowers. A Living Cosmology of Remembrance.<br><a href="mailto:kay@kayjoyflowers.online">kay@kayjoyflowers.online</a></div>
-  <div><a href="/">Home</a> &middot; <a href="/fearlessly-unfuckwithable.html">Fearlessly Unfuckwithable</a> &middot; <a href="/genius-insight.html">Energetic Scans</a> &middot; <a href="/library.html">The Library</a> &middot; <a href="/blog/">Journal</a> &middot; <a href="/podcast/">Podcast</a> &middot; <a href="/about.html">About</a> &middot; <a href="/privacy.html">Privacy</a></div>
+  <div><a href="/">Home</a> &middot; <a href="/fearlessly-unfuckwithable.html">Fearlessly Unfuckwithable</a> &middot; <a href="/genius-insight.html">Energetic Scans</a> &middot; <a href="/library.html">The Library</a> &middot; <a href="/blog/">Journal</a> &middot; <a href="/podcast/">Podcast</a> &middot; <a href="/about.html">About</a> &middot; <a href="/white-paper.html">White Paper</a> &middot; <a href="https://pause.kayjoyflowers.online/?utm_source=website&amp;utm_medium=nav&amp;utm_campaign=pl_site">Pause Library &mdash; try six practices free</a> &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/contact.html">Contact</a></div>
 </div></footer>
 </body>
 </html>
@@ -164,10 +183,13 @@ def episode_page(ep):
     audio = f"/podcast/audio/{slug}.mp3"
     chapters = json.load(open(os.path.join(ROOT, "podcast", slug, "chapters.json")))["chapters"]
     desc = ep["summary"]
+    artwork = ep.get("artwork", f"/podcast/{slug}/cover.jpg")
+    webp = ep.get("artwork_webp", f"/podcast/{slug}/cover-720.webp")
+    alt = ep.get("artwork_alt", "Episode artwork: the seven gateways of A Living Cosmology of Remembrance around the podcast title, with Series One and Episode 001.")
     jsonld = {"@context": "https://schema.org", "@graph": [
         {"@type": "PodcastEpisode", "@id": f"{url}#episode", "name": ep["title"], "description": desc, "url": url,
-         "datePublished": ep["published"][:10], "timeRequired": f"PT{ep['duration'] // 60}M{ep['duration'] % 60}S",
-         "episodeNumber": ep["episode"], "inLanguage": "en-NZ", "image": f"{SITE}/podcast/{slug}/cover.jpg",
+         **({"datePublished": ep["published"][:10]} if ep["published"] else {}), "timeRequired": f"PT{ep['duration'] // 60}M{ep['duration'] % 60}S",
+         "episodeNumber": ep["episode"], "inLanguage": "en-NZ", "image": f"{SITE}{artwork}",
          "associatedMedia": {"@type": "MediaObject", "contentUrl": f"{SITE}{audio}", "encodingFormat": "audio/mpeg"},
          "partOfSeason": {"@type": "PodcastSeason", "seasonNumber": ep["season"], "name": SERIES[ep["season"]]},
          "partOfSeries": {"@type": "PodcastSeries", "@id": f"{SITE}/podcast/#podcast", "name": TITLE, "url": f"{SITE}/podcast/"},
@@ -176,14 +198,14 @@ def episode_page(ep):
             {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
             {"@type": "ListItem", "position": 2, "name": "Podcast", "item": f"{SITE}/podcast/"},
             {"@type": "ListItem", "position": 3, "name": ep["title"], "item": url}]}]}
-    out = head(f"{ep['title']} | {TITLE} podcast", desc, url, f"{SITE}/images/og/podcast-{slug}.jpg",
+    out = head(f"{ep['title']} | {TITLE} podcast", desc, url, f"{SITE}{ep.get('artwork', f'/images/og/podcast-{slug}.jpg')}",
                f"Artwork for {ep['title']}", jsonld)
     ch = "\n".join(f'<li><span class="t">{hms(c["startTime"])}</span><span>{esc(c["title"])}</span></li>' for c in chapters)
     intro = "\n".join(f"<p>{esc(p)}</p>" for p in ep["notes_intro"])
     out += f"""
 <main id="main">
 <section class="listen"><div class="wrap lgrid">
-<img class="art" src="/podcast/{slug}/cover-720.webp" width="720" height="720" alt="Episode artwork: the seven gateways of A Living Cosmology of Remembrance around the podcast title, with Series One and Episode 001.">
+<img class="art" src="{webp}" width="720" height="720" alt="{esc(alt)}">
 <div>
 <p class="eyebrow"><a href="/podcast/">{esc(TITLE)}</a> &middot; Series {ep['season']} &middot; Episode {ep['episode']:03d}</p>
 <h1>{esc(ep['title'])}</h1>
@@ -228,13 +250,13 @@ def index_page():
     out = head(f"{TITLE} | The podcast by Kay Joy Flowers", SHOW_DESC, url, f"{SITE}/images/og/podcast-s01e001.jpg",
                "Living Cosmology of Remembrance podcast artwork", jsonld)
     items = []
-    for ep in sorted(EPISODES, key=lambda e: e["published"], reverse=True):
+    for ep in newest_first():
         items.append(f"""<li><p class="eyebrow">Series {ep['season']}: {esc(SERIES[ep['season']])} &middot; Episode {ep['episode']:03d} &middot; {hms(ep['duration'])} minutes</p>
 <h3><a href="/podcast/{ep['slug']}/">{esc(ep['title'])}</a></h3>
 <p>{esc(ep['summary'])}</p>
 <audio class="player" controls preload="none" src="/podcast/audio/{ep['slug']}.mp3"></audio>
 <p class="muted"><a href="/podcast/{ep['slug']}/">Show notes and transcript</a></p></li>""")
-    latest = sorted(EPISODES, key=lambda e: e["published"], reverse=True)[0]
+    latest = newest_first()[0]
     latest_card = f"""<div class="epcard">
 <p class="k">Latest &middot; Series {latest['season']}: {esc(SERIES[latest['season']])} &middot; Episode {latest['episode']:03d} &middot; {hms(latest['duration'])} min</p>
 <h2><a href="/podcast/{latest['slug']}/">{esc(latest['title'])}</a></h2>
@@ -270,9 +292,13 @@ def index_page():
 def feed():
     guid = uuid.uuid5(uuid.UUID("ead4c236-bf58-58c6-a2c6-a6b28d128cb6"), FEED_URL.split("://")[1])
     items = []
-    for ep in sorted(EPISODES, key=lambda e: e["published"], reverse=True):
+    for ep in newest_first():
         slug = ep["slug"]; camp = f"lcr_{slug}"
-        when = format_datetime(datetime.fromisoformat(ep["published"]))
+        pubdate = ""
+        if ep["published"]:
+            when = format_datetime(datetime.fromisoformat(ep["published"]))
+            pubdate = f"      <pubDate>{when}</pubDate>\n"
+        artwork = ep.get("artwork", f"/podcast/{slug}/cover.jpg")
         notes = "".join(f"<p>{esc(p)}</p>" for p in ep["notes_intro"])
         notes += f"<p><strong>Try this week:</strong> {esc(ep['try_this'])}</p>"
         notes += f'<p>Read the full essay: <a href="{SITE}{utm(ep["essay"], camp, "shownotes_essay")}">{esc(ep["essay_title"])}</a></p>'
@@ -285,15 +311,14 @@ def feed():
       <itunes:title>{esc(ep['title'])}</itunes:title>
       <guid isPermaLink="false">kjf-lcr-{slug}</guid>
       <link>{SITE}/podcast/{slug}/</link>
-      <pubDate>{when}</pubDate>
-      <itunes:season>{ep['season']}</itunes:season>
+{pubdate}      <itunes:season>{ep['season']}</itunes:season>
       <podcast:season name="{esc(SERIES[ep['season']])}">{ep['season']}</podcast:season>
       <itunes:episode>{ep['episode']}</itunes:episode>
       <podcast:episode>{ep['episode']}</podcast:episode>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>{'true' if ep['explicit'] else 'false'}</itunes:explicit>
       <itunes:duration>{ep['duration']}</itunes:duration>
-      <itunes:image href="{SITE}/podcast/{slug}/cover.jpg"/>
+      <itunes:image href="{SITE}{artwork}"/>
       <description>{esc(ep['summary'] + ' ' + AI_NOTE)}</description>
       <content:encoded><![CDATA[{notes}]]></content:encoded>
       <enclosure url="{enclosure}" length="{ep['bytes']}" type="audio/mpeg"/>
@@ -330,6 +355,11 @@ def feed():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--preview", action="store_true", help="Allow undated private review episodes.")
+    args = parser.parse_args()
+    if any(not ep["published"] for ep in EPISODES) and not args.preview:
+        parser.error("Set the authorised website publication timestamp before generating a release.")
     for ep in EPISODES:
         episode_page(ep)
     index_page()

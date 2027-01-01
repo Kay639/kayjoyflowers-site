@@ -5,7 +5,7 @@
     <link>https://kayjoyflowers.online/podcast/</link>
     <atom:link href="https://kayjoyflowers.online/podcast/feed.xml" rel="self" type="application/rss+xml"/>
     <language>en-nz</language>
-    <copyright>© 2026 Kay Joy Flowers</copyright>
+    <copyright>© 2027 Kay Joy Flowers</copyright>
     <description>The podcast of A Living Cosmology of Remembrance, created by author Kay Joy Flowers. Each series explores one of her books or bodies of work through a conversation between two AI hosts, Iris and Jonah. The ideas and every quotation are Kay&#x27;s; the hosts are AI voices and never speak as her. Series One: Who ARE You?</description>
     <itunes:summary>The podcast of A Living Cosmology of Remembrance, created by author Kay Joy Flowers. Each series explores one of her books or bodies of work through a conversation between two AI hosts, Iris and Jonah. The ideas and every quotation are Kay&#x27;s; the hosts are AI voices and never speak as her. Series One: Who ARE You?</itunes:summary>
     <itunes:author>Kay Joy Flowers</itunes:author>
@@ -20,6 +20,26 @@
     <podcast:locked owner="kay@kayjoyflowers.online">yes</podcast:locked>
     <podcast:guid>9f115d7d-c7b9-5717-9ed2-5ea3d891186e</podcast:guid>
     <podcast:medium>podcast</podcast:medium>
+    <item>
+      <title>Why Receiving Can Feel More Dangerous Than Losing</title>
+      <itunes:title>Why Receiving Can Feel More Dangerous Than Losing</itunes:title>
+      <guid isPermaLink="false">kjf-lcr-s01e002</guid>
+      <link>https://kayjoyflowers.online/podcast/s01e002/</link>
+      <pubDate>Sat, 02 Jan 2027 12:56:21 +1300</pubDate>
+      <itunes:season>1</itunes:season>
+      <podcast:season name="Who ARE You?">1</podcast:season>
+      <itunes:episode>2</itunes:episode>
+      <podcast:episode>2</podcast:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>true</itunes:explicit>
+      <itunes:duration>509</itunes:duration>
+      <itunes:image href="https://kayjoyflowers.online/podcast/podcast-cover.jpg"/>
+      <description>AI hosts Iris and Jonah discuss Kay Joy Flowers’ essay on receiving, gratitude and the old rules about money. Living Cosmology of Remembrance is created by Kay Joy Flowers and hosted by AI voices, Iris and Jonah. The ideas and every quotation come from Kay&#x27;s published writing; the hosts never speak as her.</description>
+      <content:encoded><![CDATA[<p>“Someone offers to help. A payment arrives. A door opens.”</p><p><strong>Try this week:</strong> Next time something small is offered, finish the sentence, if I accept this, I am afraid that…, and see whether the answer is about now, or about an old rule.</p><p>Read the full essay: <a href="https://kayjoyflowers.online/blog/why-receiving-feels-dangerous/?utm_source=podcast&utm_medium=audio&utm_campaign=lcr_s01e002&utm_content=shownotes_essay">Why Receiving Can Feel More Dangerous Than Losing</a></p><p>Go deeper: <a href="https://kayjoyflowers.online/fearlessly-unfuckwithable.html?utm_source=podcast&utm_medium=audio&utm_campaign=lcr_s01e002&utm_content=shownotes_book">Fearlessly Unfuckwithable</a> by Kay Joy Flowers</p><p>Show notes, chapters and transcript: <a href="https://kayjoyflowers.online/podcast/s01e002/">https://kayjoyflowers.online/podcast/s01e002/</a></p><p><em>Living Cosmology of Remembrance is created by Kay Joy Flowers and hosted by AI voices, Iris and Jonah. The ideas and every quotation come from Kay&#x27;s published writing; the hosts never speak as her.</em></p>]]></content:encoded>
+      <enclosure url="https://op3.dev/e/kayjoyflowers.online/podcast/audio/s01e002.mp3" length="8143024" type="audio/mpeg"/>
+      <podcast:transcript url="https://kayjoyflowers.online/podcast/s01e002/#transcript" type="text/html"/>
+      <podcast:chapters url="https://kayjoyflowers.online/podcast/s01e002/chapters.json" type="application/json+chapters"/>
+    </item>
     <item>
       <title>Who Are You Beneath the Roles You&#x27;ve Been Playing?</title>
       <itunes:title>Who Are You Beneath the Roles You&#x27;ve Been Playing?</itunes:title>
