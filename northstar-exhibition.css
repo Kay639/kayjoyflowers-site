@@ -1,0 +1,184 @@
+/* Muse: Northstar Gallery, private creative treatment. Scoped to Northstar. */
+.ns-gallery {
+  --ns-night:#0b2928; --ns-ink:#18342e; --ns-ivory:#f5eee3; --ns-gold:#d2b482;
+  color:var(--ns-ivory); background:var(--ns-night); padding:0; border-top:0;
+  font-family:var(--body); font-size:16px; line-height:1.55;
+}
+.ns-gallery *, .ns-gallery *::before, .ns-gallery *::after{box-sizing:border-box}
+.ns-gallery a{color:inherit}
+.ns-gallery a:focus-visible,.ns-gallery summary:focus-visible,.ns-gallery video:focus-visible{outline:3px solid #c79042;outline-offset:4px}
+.ns-gallery img,.ns-gallery video{display:block;max-width:100%;height:auto}
+.ns-gallery figure{margin:0;min-width:0}
+.ns-gallery h2,.ns-gallery h3,.ns-gallery h4{font-family:var(--display);font-weight:500;line-height:.99;letter-spacing:-.035em;margin:0 0 .32em;text-wrap:balance}
+.ns-gallery h2{font-size:clamp(4rem,7.5vw,8.1rem)}
+.ns-gallery h3{font-size:clamp(3.05rem,5.2vw,5.2rem)}
+.ns-gallery h4{font-size:clamp(1.9rem,3vw,2.7rem)}
+.ns-gallery h2 em,.ns-gallery h3 em{font-weight:500;color:var(--ns-gold)}
+.ns-gallery .ns-kicker{color:var(--ns-gold);font-size:.72rem;letter-spacing:.19em;line-height:1.5;font-weight:600;text-transform:uppercase;margin:0 0 18px}
+.ns-gallery .ns-note,.ns-gallery figcaption{font-size:.75rem;letter-spacing:.025em;line-height:1.45;color:inherit;opacity:.74}
+.ns-gallery .ns-inner{width:min(1340px,100% - clamp(40px,9vw,148px));margin-inline:auto}
+.ns-gallery .ns-hero{min-height:670px;max-width:1600px;margin:0 auto;position:relative;display:grid;grid-template-columns:1.08fr .92fr;isolation:isolate;background:#080907;overflow:hidden}
+.ns-gallery .ns-hero-art{grid-column:2;grid-row:1;position:relative;min-height:680px;align-self:stretch;overflow:hidden}
+.ns-gallery .ns-hero-art img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 69%;max-width:none}
+.ns-gallery .ns-hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080907 0%,transparent 27%,transparent 90%,#08090744 100%)}
+.ns-gallery .ns-hero-content{grid-column:1;grid-row:1;padding:clamp(64px,9vw,140px) 0 clamp(54px,8vw,110px) clamp(25px,7vw,112px);z-index:1;align-self:center}
+.ns-gallery .ns-hero-content .ns-kicker{letter-spacing:.27em;color:#e2c798}
+.ns-gallery .ns-hero-content h2{max-width:880px}
+.ns-gallery .ns-hero-content>p:not(.ns-kicker){max-width:33ch;font-size:clamp(1.07rem,1.45vw,1.3rem);color:#e6dace;line-height:1.5;margin:18px 0 28px}
+.ns-gallery .ns-hero-credit{position:absolute;right:20px;bottom:15px;margin:0;padding:5px 8px;color:#fff8ed;background:#080907aa;font-size:.65rem;z-index:2}
+.ns-gallery .ns-action{display:inline-flex;align-items:center;gap:16px;border:1px solid currentColor;padding:12px 18px;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4}
+.ns-gallery .ns-primary{background:var(--ns-gold);border-color:var(--ns-gold);color:#132b26}
+.ns-gallery .ns-action:hover{background:#f7e5c3;color:#132b26}
+.ns-gallery .ns-navigation{padding:18px clamp(20px,5vw,76px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:center;border-top:1px solid #5b6b59;border-bottom:1px solid #5b6b59;background:#0b2523}
+.ns-gallery .ns-navigation a{font-size:.78rem;line-height:1.5;text-decoration:none;color:#ead7b4}
+.ns-gallery .ns-navigation a:hover{text-decoration:underline}
+.ns-gallery .ns-exhibit{padding:clamp(44px,7vw,112px) 0;border-top:0}
+.ns-gallery .ns-editorial{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:center;gap:clamp(32px,6vw,100px)}
+.ns-gallery .ns-reverse{grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr)}
+.ns-gallery .ns-reverse .ns-caption{grid-column:2;grid-row:1}
+.ns-gallery .ns-reverse figure{grid-column:1;grid-row:1}
+.ns-gallery .ns-caption{min-width:0}
+.ns-gallery .ns-caption>p:not(.ns-kicker):not(.ns-note){font-size:clamp(1.02rem,1.35vw,1.2rem);max-width:38ch;line-height:1.55;margin-bottom:20px}
+.ns-gallery .ns-caption .ns-note{margin-bottom:0}
+.ns-gallery .ns-product-exhibit{background:radial-gradient(ellipse at 75% 50%,#62332c 0%,#321e1d 45%,#211a1b 90%)}
+.ns-gallery .ns-campaign-stage{display:grid;grid-template-columns:1fr .82fr;align-items:end;gap:18px;max-width:850px;min-width:0}
+.ns-gallery .ns-campaign-stage>img{width:100%;box-shadow:0 24px 64px #0008}
+.ns-gallery .ns-campaign-stage video{width:100%;object-fit:contain;box-shadow:0 24px 64px #0008;background:#1b1111}
+.ns-gallery .ns-hospitality-exhibit{background:#eee7d9;color:#18362d}
+.ns-gallery .ns-hospitality-exhibit h3 em,.ns-gallery .ns-month h3 em{color:#80613c}
+.ns-gallery .ns-hospitality-exhibit .ns-kicker,.ns-gallery .ns-month .ns-kicker{color:#795b37}
+.ns-gallery .ns-guide-stage{position:relative;aspect-ratio:1.18;isolation:isolate;display:grid;grid-template-columns:.78fr 1fr;align-content:center;align-items:center;padding:9% 5% 13%;gap:3%;background:radial-gradient(ellipse at 20% 20%,#e6d9bb,#9fa99a);background-image:url("images/northstar-exhibition/editorial-setting.webp");background-size:cover;background-position:center}
+.ns-gallery .ns-guide-stage::before,.ns-gallery .ns-presentation-stage::before{content:"";position:absolute;inset:0;background:#1d372220;z-index:-1}
+.ns-gallery .ns-guide-cover{transform:rotate(-5deg);box-shadow:8px 16px 25px #12281766;border-left:3px solid #c5c6bc}
+.ns-gallery .ns-guide-cover img{width:100%}
+.ns-gallery .ns-guide-interior{display:flex;transform:rotate(3deg);box-shadow:8px 16px 25px #12281766;border-bottom:3px solid #bebfb4}
+.ns-gallery .ns-guide-interior img{width:50%;object-fit:contain}
+.ns-gallery .ns-guide-stage figcaption,.ns-gallery .ns-presentation-stage figcaption{position:absolute;bottom:12px;left:12px;right:12px;color:#fff;background:#15251de0;padding:6px 9px;width:fit-content;max-width:calc(100% - 24px);opacity:1}
+.ns-gallery .ns-business-exhibit{background:#172f2b;color:#f5eee3}
+.ns-gallery .ns-presentation-stage{position:relative;isolation:isolate;aspect-ratio:1.22;display:grid;grid-template-columns:1fr;align-items:center;justify-items:center;padding:12% 9% 16%;background:#37453a;background-image:url("images/northstar-exhibition/presentation-setting.webp");background-size:cover;background-position:center}
+.ns-gallery .ns-presentation-stage::before{background:#15201840}
+.ns-gallery .ns-slide-main{position:relative;width:88%;justify-self:start;align-self:center;box-shadow:0 15px 45px #0009;transform:rotate(-3deg);border:5px solid #1c2724}
+.ns-gallery .ns-slide-main img{width:100%}
+.ns-gallery .ns-slide-secondary{width:64%;margin-top:-10%;justify-self:end;position:relative;z-index:1;transform:rotate(4deg);border:4px solid #f0e8dc;box-shadow:0 15px 40px #0008}
+.ns-gallery .ns-slide-secondary img{width:100%}
+.ns-gallery .ns-digital-exhibit{background:#122423}
+.ns-gallery .ns-web-stage{padding:10% 7% 7%;background:radial-gradient(ellipse at 50% 60%,#b38b5c,#664f39 60%,#3c3b29)}
+.ns-gallery .ns-browser-frame{box-shadow:0 24px 48px #10130ca0;border:6px solid #1a1b19;border-radius:9px;overflow:hidden;background:#fff}
+.ns-gallery .ns-browser-top{display:flex;align-items:center;gap:4px;padding:8px 10px;background:#222923;color:#eee5d6;font-size:9px}
+.ns-gallery .ns-browser-top i{display:block;width:5px;height:5px;border-radius:100%;background:#d3b588}
+.ns-gallery .ns-browser-top span{margin-left:8px}
+.ns-gallery .ns-browser-frame img{width:100%}
+.ns-gallery .ns-web-stage figcaption{color:#fff6df;padding-top:10px}
+.ns-gallery .ns-month{background:#f7eddb;color:#19352c;border:0;padding:clamp(44px,7vw,102px) 0}
+.ns-gallery .ns-month-inner{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:center;gap:28px clamp(32px,6vw,100px)}
+.ns-gallery .ns-memory{font:italic 500 clamp(1.45rem,2.6vw,2.1rem)/1.2 var(--display);margin:22px 0 0}
+.ns-gallery .ns-portrait-stage{padding:6% 6% 3%;background:linear-gradient(130deg,#c8b18b,#7d7658);box-shadow:0 14px 30px #463f2728}
+.ns-gallery .ns-portrait-stage img{width:100%;box-shadow:0 12px 20px #3b332b77}
+.ns-gallery .ns-portrait-stage figcaption{font-size:.73rem;margin:10px 0 0;color:#1e2f24;opacity:1}
+.ns-gallery .ns-month-details{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);align-items:start}
+.ns-gallery .ns-reel{display:grid;grid-template-columns:minmax(75px,120px) 1fr;gap:18px;align-items:center;min-width:0}
+.ns-gallery .ns-reel .ns-kicker{margin-bottom:7px}
+.ns-gallery .ns-reel video{width:100%;background:#e3d7c5}
+.ns-gallery .ns-reel h4{margin-bottom:7px}
+.ns-gallery .ns-reel p:last-child{font-size:.84rem;margin-bottom:0}
+.ns-gallery details{max-width:68ch;margin:12px 0 0}
+.ns-gallery summary{cursor:pointer;line-height:1.5;text-decoration:underline;text-underline-offset:4px;font-size:.9rem}
+.ns-gallery details[open] summary{margin-bottom:16px}
+.ns-gallery details p{font-size:.89rem}
+.ns-gallery details ul{margin-top:12px;padding-left:20px;font-size:.9rem}
+.ns-gallery .ns-close{border:0;padding:clamp(72px,10vw,160px) 0;background:#102c28;text-align:center}
+.ns-gallery .ns-close h3{max-width:13ch;margin:0 auto .5em}
+.ns-gallery .ns-close details{text-align:left;margin:32px auto 0;max-width:36ch}
+@media(max-width:790px){
+ .ns-gallery .ns-inner{width:calc(100% - 40px)}
+ .ns-gallery .ns-hero{display:flex;flex-direction:column;min-height:0}
+ .ns-gallery .ns-hero-art{min-height:0;height:440px;order:2;position:relative}
+ .ns-gallery .ns-hero-art img{object-position:center 61%}
+ .ns-gallery .ns-hero-art::after{background:linear-gradient(180deg,#080907 0%,transparent 24%,transparent 88%,#08090733)}
+ .ns-gallery .ns-hero-content{order:1;padding:34px 24px 0;align-self:auto}
+ .ns-gallery .ns-hero-content h2{font-size:clamp(3.45rem,13vw,5.3rem);line-height:.91;max-width:12ch}
+ .ns-gallery .ns-hero-content h2 br{display:none}
+ .ns-gallery .ns-hero-content .ns-kicker{margin-bottom:14px}
+ .ns-gallery .ns-hero-content>p:not(.ns-kicker){font-size:1rem;margin:16px 0 18px}
+ .ns-gallery .ns-hero-credit{bottom:10px;right:10px;font-size:.6rem}
+ .ns-gallery .ns-navigation{justify-content:flex-start;padding:17px 20px;gap:9px 18px}
+ .ns-gallery .ns-navigation a{font-size:.72rem}
+ .ns-gallery .ns-editorial,.ns-gallery .ns-reverse,.ns-gallery .ns-month-inner{display:flex;flex-direction:column;gap:23px;align-items:stretch}
+ .ns-gallery .ns-caption,.ns-gallery .ns-month-intro{order:1}
+ .ns-gallery .ns-campaign-stage,.ns-gallery .ns-editorial figure,.ns-gallery .ns-portrait-stage{order:2}
+ .ns-gallery .ns-month-details{order:3;display:flex;flex-direction:column;gap:24px}
+ .ns-gallery h3{font-size:clamp(3.05rem,11vw,4.4rem);line-height:.98}
+ .ns-gallery .ns-kicker{font-size:.67rem;margin-bottom:12px}
+ .ns-gallery .ns-caption>p:not(.ns-kicker):not(.ns-note){font-size:.97rem;line-height:1.54;margin-bottom:14px}
+ .ns-gallery .ns-campaign-stage{gap:12px;grid-template-columns:1fr .85fr}
+ .ns-gallery .ns-guide-stage{aspect-ratio:1.03;padding:8% 5% 16%}
+ .ns-gallery .ns-presentation-stage{aspect-ratio:1.05}
+ .ns-gallery .ns-web-stage{padding:10% 5% 6%}
+ .ns-gallery .ns-month-details .ns-reel{margin-top:4px}
+ .ns-gallery .ns-month-details details{margin-top:0}
+}
+@media(max-width:360px){.ns-gallery .ns-hero-content h2{font-size:3.1rem}.ns-gallery .ns-hero-art{height:390px}.ns-gallery .ns-inner{width:calc(100% - 32px)}}
+@media(prefers-reduced-motion:reduce){.ns-gallery *{scroll-behavior:auto!important}}
+
+/* Collection-first gallery — original fictional visual concept artworks. */
+.ns-gallery .ns-collection {
+  border:0;
+  padding:clamp(38px,7vw,102px) 0 clamp(44px,7vw,104px);
+  background:#f6eee1;
+  color:#18342e;
+}
+.ns-gallery .ns-collection .ns-inner {
+  width:min(1480px,100% - clamp(32px,7vw,120px));
+}
+.ns-gallery .ns-collection-header{
+  display:flex; flex-direction:column; align-items:flex-start;
+  gap:3px; margin-bottom:clamp(28px,4vw,54px);
+}
+.ns-gallery .ns-collection-header h3{margin:0 0 9px; color:#18342e; text-wrap:balance;}
+.ns-gallery .ns-collection-header h3 em{color:#8a683f}
+.ns-gallery .ns-collection-header p{
+  font-size:clamp(.88rem,1.2vw,1.04rem);line-height:1.55;
+  max-width:55ch;margin:0;color:#5d5b50;
+}
+.ns-gallery .ns-collection-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(28px,4vw,62px) clamp(16px,2.7vw,40px);
+  align-items:start;
+}
+.ns-gallery .ns-collection-piece{margin:0;min-width:0;}
+.ns-gallery .ns-art-link{
+  position:relative;display:block;width:100%;overflow:hidden;
+  text-decoration:none;background:#e1d6c2;
+}
+.ns-gallery .ns-art-link img {
+  width:100%;aspect-ratio:3/2;object-fit:contain;max-width:100%;
+  height:auto;display:block;
+}
+.ns-gallery .ns-art-link:focus-visible{
+  outline:3px solid #9c6e2b;outline-offset:5px;
+}
+.ns-gallery .ns-collection-piece figcaption{
+  display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;
+  margin:10px 0 0;opacity:1;flex-wrap:wrap;line-height:1.1;color:#18342e;
+}
+.ns-gallery .ns-piece-name{
+  font:500 clamp(1.6rem,2.7vw,2.5rem)/1 var(--display);
+  letter-spacing:-.025em;
+}
+.ns-gallery .ns-piece-category{
+  font:500 clamp(.72rem,.9vw,.9rem)/1.4 var(--body);color:#695f4e;
+}
+@media(max-width:790px) {
+  .ns-gallery .ns-collection .ns-inner{width:calc(100% - 32px)}
+  .ns-gallery .ns-collection-header h3{font-size:clamp(3.1rem,11vw,4.4rem)}
+  .ns-gallery .ns-collection-grid{grid-template-columns:1fr;gap:26px}
+  .ns-gallery .ns-collection-piece figcaption{margin-top:9px}
+  .ns-gallery .ns-piece-name{font-size:1.85rem}
+  .ns-gallery .ns-piece-category{font-size:.74rem}
+  .ns-gallery .ns-navigation{
+    flex-wrap:nowrap; white-space:nowrap;overflow-x:auto;justify-content:flex-start;
+    overscroll-behavior-inline:contain;scrollbar-width:thin;
+    gap:9px 21px;padding:15px 20px;
+  }
+  .ns-gallery .ns-navigation a{flex:0 0 auto}
+}

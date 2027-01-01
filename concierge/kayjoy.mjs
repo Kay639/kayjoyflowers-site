@@ -209,7 +209,11 @@ const client = {
         "order has not arrived",
         "order never arrived",
         "missing order",
-        "order not arrived"
+        "order not arrived",
+        "has not arrived",
+        "hasnt arrived",
+        "problem with my house portrait",
+        "problem with my order"
       ],
       "items": [],
       "links": [
@@ -243,6 +247,10 @@ const client = {
       ],
       "items": [],
       "links": [
+        {
+          "label": "Explore Northstar business services",
+          "url": "https://kayjoyflowers.online/contact.html#northstar-business"
+        },
         {
           "label": "Email about AI consultancy",
           "url": "mailto:kay@kayjoyflowers.online?subject=AI%20consultancy%20enquiry"
@@ -310,6 +318,109 @@ const client = {
       "answer": "For interviews, podcast appearances and press, please use Kay's media enquiry route."
     },
     {
+      "id": "northstar-business",
+      "priority": 56,
+      "terms": [
+        "business services",
+        "real estate office",
+        "office manager"
+      ],
+      "answer": "Northstar offers design for social posts, presentations and guides. Kay also welcomes conversations about website concierges and AI workflows. This month: settlement-day house portraits for real estate offices.",
+      "links": [
+        {
+          "label": "Explore Northstar business services",
+          "url": "https://kayjoyflowers.online/contact.html#northstar-business"
+        }
+      ],
+      "choices": [
+        {
+          "label": "House portraits",
+          "route": "northstar-portrait"
+        },
+        {
+          "label": "Design",
+          "route": "northstar"
+        },
+        {
+          "label": "Website concierge",
+          "route": "northstar-concierge"
+        },
+        {
+          "label": "Property reels",
+          "route": "northstar-reel"
+        }
+      ]
+    },
+    {
+      "id": "northstar-portrait",
+      "priority": 57,
+      "terms": [
+        "house portrait",
+        "settlement gift",
+        "closing gift"
+      ],
+      "answer": "A watercolour-style digital portrait from one exterior photo you own or may use, made with AI-assisted design. NZ$65 in New Zealand by invoice on order, within four days, with one round of changes. Digital image for screen use.",
+      "links": [
+        {
+          "label": "Email for an NZ$65 invoice",
+          "url": "mailto:kay@kayjoyflowers.online?subject=Business%20enquiry%3A%20NZ%2465%20house%20portrait"
+        },
+        {
+          "label": "Explore Northstar business services",
+          "url": "https://kayjoyflowers.online/contact.html#northstar-business"
+        }
+      ]
+    },
+    {
+      "id": "northstar-reel",
+      "priority": 57,
+      "terms": [
+        "property reel",
+        "property video"
+      ],
+      "answer": "A short video made from property photos is in preparation. Ordering is unavailable.",
+      "links": [
+        {
+          "label": "Explore Northstar business services",
+          "url": "https://kayjoyflowers.online/contact.html#northstar-business"
+        }
+      ]
+    },
+    {
+      "id": "northstar-concierge",
+      "priority": 57,
+      "terms": [
+        "concierge like this",
+        "concierge for our business"
+      ],
+      "answer": "Seraphina is a working example. Kay can talk with you about a concierge for your business. The scope depends on your website.",
+      "links": [
+        {
+          "label": "Talk about a concierge",
+          "url": "mailto:kay@kayjoyflowers.online?subject=Business%20enquiry%3A%20website%20concierge"
+        },
+        {
+          "label": "Explore Northstar business services",
+          "url": "https://kayjoyflowers.online/contact.html#northstar-business"
+        }
+      ]
+    },
+    {
+      "id": "northstar-workflows",
+      "priority": 57,
+      "terms": [
+        "lead management",
+        "business automation"
+      ],
+      "answer": "Kay welcomes consultancy enquiries about a process you want to improve.",
+      "links": [
+        {
+          "label": "Email about AI consultancy",
+          "url": "mailto:kay@kayjoyflowers.online?subject=AI%20consultancy%20enquiry"
+        }
+      ]
+    },
+    {
       "id": "northstar",
       "priority": 55,
       "terms": [
@@ -327,6 +438,10 @@ const client = {
       ],
       "items": [],
       "links": [
+        {
+          "label": "Explore Northstar business services",
+          "url": "https://kayjoyflowers.online/contact.html#northstar-business"
+        },
         {
           "label": "Social media design",
           "url": "https://www.fiverr.com/kayjoy/design-professional-social-media-posts-for-your-brand"
@@ -654,14 +769,17 @@ const client = {
     },
     {
       "id": "privacy",
-      "priority": 30,
+      "priority": 58,
       "terms": [
         "privacy",
         "my data",
         "personal information",
         "cookies",
         "tracking",
-        "is this safe"
+        "is this safe",
+        "kept private",
+        "photo private",
+        "store my photo"
       ],
       "items": [],
       "links": [
