@@ -101,6 +101,21 @@ def main():
                 for attrs, _, footer, _, nav in read_page(path).anchors
                 if {"btn", "primary"} <= set(attrs.get("class", "").split()) and not footer and not nav
             ]
+            # The Quiet Power of a Pause is an approved Pause Library article,
+            # not a book-linked piece. Its closing CTA must lead to that live offer.
+            if path.relative_to(ROOT).as_posix() == "blog/the-quiet-power-of-a-pause/index.html":
+                if len(links) != 1 or not (
+                    links[0].scheme == "https"
+                    and links[0].netloc == "pause.kayjoyflowers.online"
+                    and links[0].path == "/"
+                    and parse_qs(links[0].query) == {
+                        "utm_source": ["journal"],
+                        "utm_medium": ["website"],
+                        "utm_content": ["the-quiet-power-of-a-pause"],
+                    }
+                ):
+                    errors.append(f"{path.relative_to(ROOT)}: expected one exact tracked Pause Library closing link")
+                continue
             if len(links) != 1 or not (
                 not links[0].scheme and not links[0].netloc
                 and links[0].path in published
